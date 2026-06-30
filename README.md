@@ -24,7 +24,9 @@ DB-Hub became that source of truth.
 | Stale databases decommissioned | **90,000+** |
 | Databases reviewed (KR1 audit) | **80,000+** |
 | Database records corrected | **4,000+** |
-| KR1 schema coverage achieved | **99%** |
+| KR1 schema coverage achieved | **100%** |
+| KR2 schema coverage achieved | **95%** |
+| KR3 schema coverage achieved | **95%** |
 | Project Launch Review outcome | **"Good to Go"** — approved by IT-SPEED leadership (Apr 22, 2026) |
 
 ---
