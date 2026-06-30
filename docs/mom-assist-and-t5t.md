@@ -85,6 +85,14 @@ Both tools went from prototype → org-wide adoption during the internship. Key 
 
 ---
 
+## Recognition
+
+The internship work on MoM Assist was highlighted when I was featured by NVIDIA's University Recruiting team — as part of a "Day in the Life of a Technical PM Intern" reel. This was the first time an India-based NVIDIA intern was featured on the NVIDIA UR global platform.
+
+→ [NVIDIA UR LinkedIn Reel](https://www.linkedin.com/posts/nvidia-university-recruiting_day-in-the-life-of-a-technical-pm-intern-activity-7455239470477496320-vmHd)
+
+---
+
 ## Public Version
 
 I built a simplified open-source version of MoM Assist for my portfolio:  

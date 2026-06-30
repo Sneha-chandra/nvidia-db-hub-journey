@@ -45,10 +45,21 @@ I maintained a rolling roadmap with 3 horizons:
 | **Later** | 1-3 months out | Directional, subject to change |
 
 Key roadmap milestones for DB-Hub:
-1. **KR1** — Data ingestion pipeline live, first database inventory snapshot
-2. **KR2** — Ownership resolution engine working, first ownership reports
-3. **KR3** — Decommission workflow automated end-to-end, ServiceNow integration live
-4. **KR4** — Exec dashboards shipped, org-wide rollout
+1. **KR1** — Schema audit scripts live; 99% database coverage achieved; 4K+ records corrected
+2. **KR2** — Ownership enrichment working; Datadog + Helios integrations; Excel workbooks delivered
+3. **KR3** — DB-Hub web platform launched; FastAPI backend; ServiceNow integration live
+4. **KR4** — Exec dashboards; org-wide rollout (planned)
+
+---
+
+## Project Launch Review (PLR)
+
+A significant PM milestone during the internship was driving the **Project Launch Review** — the formal gate where leadership evaluates whether a project is ready to proceed to production.
+
+- **Outcome**: "Good to Go" — approved by IT-SPEED leadership (Apr 22, 2026)
+- **What it involved**: Presenting DB-Hub's scope, architecture, KR tracking, risk assessment, and rollout plan
+- **Key stakeholders**: IT-SPEED program leadership, senior engineering managers
+- **Lesson**: PLR prep forced clarity on every open question — it's a forcing function for good documentation and stakeholder alignment
 
 ---
 
@@ -66,6 +77,7 @@ Key roadmap milestones for DB-Hub:
 | Engineering team | Sprint standup + review | Daily / Bi-weekly |
 | PM team | Status update doc | Weekly |
 | Senior stakeholders | Exec summary | Bi-weekly / Monthly |
+| US engineering team | Jira walkthrough + async updates | Bi-weekly (cross-timezone)
 
 ### Reporting artifacts I created
 - Weekly progress reports

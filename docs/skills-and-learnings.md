@@ -106,6 +106,33 @@ The fastest way to unblock a dependency isn't a Jira ticket — it's already kno
 
 ---
 
+## NVIDIA Values — How They Showed Up in My Work
+
+One of the most meaningful parts of this internship was internalizing NVIDIA's core values — not as slogans, but through real decisions and situations. Personal reflection:
+
+| NVIDIA Value | How it showed up for me |
+|---|---|
+| **Innovation** | Proposing and building MoM Assist and T5T without being asked — identifying pain points and solving them proactively |
+| **Intellectual Honesty** | Flagging when KR coverage numbers were inaccurate, correcting the tracking data even when it showed slower progress |
+| **Speed & Agility** | Moving from KR1 script → KR2 API integration → KR3 full platform within a single internship, pivoting quickly when requirements changed |
+| **Excellence** | Raising MSSQL unknown records from 2,000+ to just 19; not stopping at "good enough" coverage |
+| **One Team** | Coordinating across Bengaluru + US engineering teams, Datadog, ServiceNow, and Jira admin teams — different timezones, different OKRs, one shared goal |
+| **Culture and Energy** | Representing NVIDIA as Intern Ambassador; contributing to campus talks and employer branding beyond the core project scope |
+
+---
+
+## Courses & Training Completed
+
+| Course | Provider | Relevance |
+|---|---|---|
+| Python for Automation | Udemy | Applied directly in KR1/KR2 pipeline scripts |
+| REST API Design & Consumption | Udemy | Datadog, Helios, ServiceNow integrations |
+| Technical Program Management Fundamentals | Udemy | Sprint structure, stakeholder comms, roadmapping |
+| Python for Data Science | NPTEL | Pandas, data normalization in KR1 |
+| Jira Walkthrough (US team session) | Internal | Cross-functional Jira alignment with US engineering |
+
+---
+
 ## Certifications Relevant to This Work
 
 | Cert | Relevance to DB-Hub |

@@ -24,33 +24,37 @@ DB-Hub was built to solve all of this systematically.
 ┌─────────────────────────────────────────────────────────────────┐
 │                         DATA SOURCES                            │
 │                                                                 │
-│   Datadog          DBInfo         Helios        ServiceNow      │
-│  (metrics &      (inventory    (infra &        (ITSM &          │
-│  monitoring)     registry)     ownership)      workflows)       │
+│   Datadog (v2)     DBInfo (MySQL)   Helios          ServiceNow  │
+│  session metrics   inventory        Org3 ownership  ITSM        │
 └──────┬──────────────┬───────────────┬────────────────┬──────────┘
        │              │               │                │
        └──────────────┴───────────────┴────────────────┘
                               │
-                    ┌─────────▼──────────┐
-                    │   DB-Hub Backend   │
-                    │   (Python)         │
-                    │                   │
-                    │  • Data ingestion  │
-                    │  • Normalization   │
-                    │  • Staleness logic │
-                    │  • Owner resolution│
-                    │  • Decommission    │
-                    │    workflow engine │
-                    └─────────┬──────────┘
+                    ┌─────────▼──────────────┐
+                    │   DB-Hub Backend        │
+                    │   Python + FastAPI      │
+                    │   SQLite (state)        │
+                    │                        │
+                    │  • Data ingestion       │
+                    │  • Normalization        │
+                    │  • Staleness logic      │
+                    │  • Owner resolution     │
+                    │  • Decommission engine  │
+                    │  • REST API endpoints   │
+                    └─────────┬──────────────┘
                               │
-              ┌───────────────┼───────────────┐
-              │               │               │
-    ┌─────────▼──────┐ ┌──────▼──────┐ ┌─────▼────────┐
-    │  Reporting &   │ │  Jira        │ │  ServiceNow  │
-    │  Dashboards    │ │  Automation  │ │  Tickets &   │
-    │                │ │  (tickets,   │ │  Workflows   │
-    │  Exec summaries│ │   tasks)     │ │              │
-    └────────────────┘ └─────────────┘ └──────────────┘
+         ┌────────────────────┼────────────────────┐
+         │                    │                    │
+┌────────▼────────┐  ┌────────▼────────┐  ┌────────▼────────┐
+│  DB-Hub UI      │  │  Jira           │  │  ServiceNow     │
+│  HTML/CSS/JS    │  │  Automation     │  │  Ticket hooks   │
+│                 │  │  (tickets,      │  │  Decom          │
+│  Tabs:          │  │   tasks)        │  │  approvals      │
+│  • Inventory    │  └─────────────────┘  └─────────────────┘
+│  • Decom Suggest│
+│  • Decom Req    │
+│  Owner actions  │
+└─────────────────┘
 ```
 
 ---
@@ -110,11 +114,41 @@ DB-Hub was built to solve all of this systematically.
 
 ---
 
+## KR Breakdown
+
+### KR1 — Schema Audit & Inventory (Jan–Mar 2026)
+- Python scripts querying `information_schema` (MySQL), system catalogs (MSSQL), and MongoDB metadata
+- Generated correction CSVs and SQL fix scripts per database type
+- DBeaver used for manual validation of corrections
+- Achieved 99% schema coverage; MSSQL unknowns: 2,000+ → 19
+
+### KR2 — Ownership Enrichment & Utilization (Mar 2026)
+- Datadog Metrics v2 REST API: 30-day session activity window per database
+- Helios REST API: Org3-level owner resolution from NVIDIA's infra directory
+- Output: Excel workbooks with owner + utilization columns for engineering leads
+- Classification: Active / Stale / Candidate for Decommission
+
+### KR3 — DB-Hub Web Platform (Apr 2026 →)
+- **Backend**: Python + FastAPI — REST endpoints for inventory data, decom suggestions, owner action submissions
+- **State management**: SQLite — persisting owner responses, decom request status, escalation events
+- **Frontend**: NVIDIA-themed HTML/CSS/JS — three-tab layout
+  - *Inventory tab*: full DB catalog view with filters
+  - *Decom Suggestions tab*: AI/heuristic-flagged stale DBs
+  - *Decom Requests tab*: in-flight decom workflows with status tracking
+- **Owner action dropdowns**: Decom Now / After Backup / In Use / Temporary / Self-Decom
+- **ServiceNow hooks**: Ticket auto-created on Decom Now; escalation path for no-response
+- **Escalation logic**: Configurable window → auto-escalate to engineering lead if no owner response
+
+---
+
 ## What I Personally Built
 
-- End-to-end design of the data ingestion and normalization pipeline
+- End-to-end design of the data ingestion and normalization pipeline (KR1–KR3)
+- KR1 schema audit scripts — MySQL, MSSQL, MongoDB metadata extraction and correction
+- KR2 ownership enrichment — Datadog + Helios REST API integrations
+- KR3 FastAPI backend — REST endpoints, SQLite state management, ServiceNow ticket hooks
+- KR3 frontend — NVIDIA-themed tabbed UI, owner action forms, escalation workflow
 - Staleness detection logic and classification rules
 - Decommission workflow design (process + automation)
-- Jira and ServiceNow integration scripts
 - Reporting templates and exec dashboard structure
 - Cross-functional delivery coordination across 3+ teams
